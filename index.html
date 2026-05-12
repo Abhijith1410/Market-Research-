@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPIA & MODS Compliance — Smart Care Home Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep:     #07090f;
+      --bg-card:     #0d1120;
+      --bg-card2:    #111827;
+      --border:      rgba(255,255,255,0.07);
+      --accent-teal: #00d4c8;
+      --accent-blue: #3b82f6;
+      --accent-warn: #f59e0b;
+      --accent-red:  #ef4444;
+      --accent-green:#22c55e;
+      --text-primary:#f0f4ff;
+      --text-muted:  #7c8faf;
+      --text-label:  #a5b4d0;
+      --font-display:'Syne', sans-serif;
+      --font-body:   'DM Sans', sans-serif;
+      --radius:      12px;
+      --glow-teal:   0 0 40px rgba(0,212,200,0.15);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,9,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+    .nav-pills {
+      display: flex; gap: 0.25rem;
+    }
+    .nav-pills a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: 40px;
+      transition: all 0.2s;
+    }
+    .nav-pills a:hover {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.05);
+    }
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--accent-teal);
+      color: #07090f;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 2rem 5rem;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(0,212,200,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(59,130,246,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent-teal);
+      border: 1px solid rgba(0,212,200,0.3);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; background: var(--accent-teal); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 860px;
+      margin: 0 auto 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: var(--text-label);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+    .hero-meta {
+      display: flex; align-items: center; justify-content: center; gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; color: var(--text-muted);
+      font-weight: 500;
+    }
+    .hero-meta-item .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-teal  { background: var(--accent-teal); }
+    .dot-blue  { background: var(--accent-blue); }
+    .dot-warn  { background: var(--accent-warn); }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+    .section + .section { padding-top: 0; }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* ─── SECTION LABEL ─── */
+    .section-label {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .section-label-line {
+      width: 28px; height: 2px; background: var(--accent-teal); flex-shrink: 0;
+    }
+    .section-label-text {
+      font-family: var(--font-display);
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 0.65rem; font-weight: 600;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* ─── HEADINGS ─── */
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 1rem;
+    }
+    h2 span { color: var(--accent-teal); }
+
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    p { color: var(--text-label); margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover {
+      border-color: rgba(0,212,200,0.25);
+      box-shadow: var(--glow-teal);
+    }
+
+    /* ─── GRID ─── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+
+    @media(max-width:900px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:600px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .nav-pills { display: none; }
+    }
+
+    /* ─── OVERVIEW STRIP ─── */
+    .overview-strip {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+    .overview-cell {
+      background: var(--bg-card);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+    }
+    .overview-cell .ov-icon {
+      font-size: 1.6rem; margin-bottom: 0.5rem;
+    }
+    .overview-cell .ov-val {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .overview-cell .ov-label {
+      font-size: 0.72rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500;
+    }
+    @media(max-width:600px) {
+      .overview-strip { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── ICON CARD ─── */
+    .icon-card .ic-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .ic-teal { background: rgba(0,212,200,0.12); }
+    .ic-blue { background: rgba(59,130,246,0.12); }
+    .ic-warn { background: rgba(245,158,11,0.12); }
+    .ic-red  { background: rgba(239,68,68,0.12); }
+    .ic-green{ background: rgba(34,197,94,0.12); }
+
+    /* ─── CHECKLIST ─── */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.88rem; color: var(--text-label);
+    }
+    .checklist li::before {
+      content: '→';
+      color: var(--accent-teal);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ─── STEP TIMELINE ─── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.25rem;
+      position: relative;
+    }
+    .tl-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 29px; top: 48px; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-teal), transparent);
+    }
+    .tl-num {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(0,212,200,0.1);
+      border: 1px solid rgba(0,212,200,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem; font-weight: 700;
+      color: var(--accent-teal);
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .tl-body { padding-bottom: 2rem; }
+    .tl-tag {
+      display: inline-block;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .tag-teal { background: rgba(0,212,200,0.12); color: var(--accent-teal); }
+    .tag-blue { background: rgba(59,130,246,0.12); color: var(--accent-blue); }
+    .tag-warn { background: rgba(245,158,11,0.12); color: var(--accent-warn); }
+    .tag-red  { background: rgba(239,68,68,0.12);  color: var(--accent-red); }
+    .tag-green{ background: rgba(34,197,94,0.12);  color: var(--accent-green); }
+
+    /* ─── RISK TABLE ─── */
+    .risk-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .risk-table thead tr {
+      background: rgba(0,212,200,0.06);
+      border-bottom: 1px solid var(--border);
+    }
+    .risk-table th {
+      font-family: var(--font-display);
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.9rem 1rem;
+      text-align: left;
+    }
+    .risk-table td {
+      padding: 0.85rem 1rem;
+      color: var(--text-label);
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .risk-table tr:last-child td { border-bottom: none; }
+    .risk-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 0.2rem 0.65rem; border-radius: 40px;
+    }
+    .pill-red  { background: rgba(239,68,68,0.15);   color: #f87171; }
+    .pill-warn { background: rgba(245,158,11,0.15);  color: #fbbf24; }
+    .pill-green{ background: rgba(34,197,94,0.15);   color: #4ade80; }
+
+    /* ─── CALLOUT ─── */
+    .callout {
+      border-left: 3px solid var(--accent-teal);
+      background: rgba(0,212,200,0.05);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 1.5rem 0;
+    }
+    .callout.warn {
+      border-left-color: var(--accent-warn);
+      background: rgba(245,158,11,0.05);
+    }
+    .callout.danger {
+      border-left-color: var(--accent-red);
+      background: rgba(239,68,68,0.05);
+    }
+    .callout-title {
+      font-family: var(--font-display);
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 0.4rem;
+    }
+    .callout.warn .callout-title { color: var(--accent-warn); }
+    .callout.danger .callout-title { color: var(--accent-red); }
+    .callout p { font-size: 0.88rem; margin: 0; }
+
+    /* ─── MODS MANDATE BANNER ─── */
+    .mandate-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #0a1628 0%, #061220 100%);
+      border: 1px solid rgba(59,130,246,0.3);
+      padding: 2.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .mandate-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 100% 50%, rgba(59,130,246,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .mandate-banner .mb-date {
+      font-family: var(--font-display);
+      font-size: 3rem; font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1;
+    }
+    .mandate-banner .mb-label {
+      font-size: 0.75rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .mandate-banner .mb-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .mandate-banner .mb-sub { font-size: 0.88rem; color: var(--text-label); max-width: 420px; }
+    .countdown {
+      display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap;
+    }
+    .cd-block {
+      text-align: center;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      min-width: 64px;
+    }
+    .cd-block .cd-val {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--accent-blue);
+      line-height: 1;
+    }
+    .cd-block .cd-unit {
+      font-size: 0.6rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── TWO-COL ─── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    @media(max-width:720px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ─── COMPLIANCE PHASES ─── */
+    .phase-strip {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-top: 2rem;
+    }
+    .phase-cell {
+      background: var(--bg-card);
+      padding: 1.5rem 1.25rem;
+    }
+    .phase-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg,var(--accent-teal),var(--accent-blue));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .phase-title { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .phase-sub { font-size: 0.78rem; color: var(--text-muted); }
+    @media(max-width:700px) { .phase-strip { grid-template-columns: 1fr 1fr; } }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    footer strong { color: var(--text-label); }
+
+    /* ─── SCROLL FADE IN ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ─── HIGHLIGHT TEXT ─── */
+    .hl-teal { color: var(--accent-teal); font-weight: 600; }
+    .hl-blue { color: var(--accent-blue); font-weight: 600; }
+    .hl-warn { color: var(--accent-warn); font-weight: 600; }
+    .hl-red  { color: var(--accent-red); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Compliance Intelligence</span>
+  <div class="nav-pills">
+    <a href="#dpia">DPIA</a>
+    <a href="#mods">MODS</a>
+    <a href="#operations">Operations</a>
+    <a href="#risks">Risks</a>
+    <a href="#carehome-impact">Care Homes</a>
+    <a href="#vendor-impact">Software Vendors</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <span class="nav-badge">UK · 2026</span>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eyebrow">
+    <span></span>
+    Regulatory Compliance Report · UK Care Homes
+  </div>
+  <h1>Impact of <em>DPIA & MODS</em> Compliance on Smart Care Home Software</h1>
+  <p class="hero-sub">Evaluating regulatory and operational impact on the deployment and use of smart care home software solutions across UK care settings ahead of the July 2026 mandate.</p>
+  <div class="hero-meta">
+    <span class="hero-meta-item"><span class="dot dot-teal"></span>UK GDPR — DPIA Framework</span>
+    <span class="hero-meta-item"><span class="dot dot-blue"></span>MODS — July 2026 Mandate</span>
+    <span class="hero-meta-item"><span class="dot dot-warn"></span>Operational Readiness</span>
+  </div>
+</header>
+
+<!-- OVERVIEW STRIP -->
+<div class="section" style="padding-bottom:0">
+  <div class="overview-strip fade-in">
+    <div class="overview-cell">
+      <div class="ov-icon">🔒</div>
+      <div class="ov-val">DPIA</div>
+      <div class="ov-label">Mandatory Pre-Assessment</div>
+    </div>
+    <div class="overview-cell">
+      <div class="ov-icon">📋</div>
+      <div class="ov-val">MODS</div>
+      <div class="ov-label">Data Standard Mandate</div>
+    </div>
+    <div class="overview-cell">
+      <div class="ov-icon">📅</div>
+      <div class="ov-val">Jul 2026</div>
+      <div class="ov-label">MODS Compliance Deadline</div>
+    </div>
+    <div class="overview-cell">
+      <div class="ov-icon">⚠️</div>
+      <div class="ov-val">£17.5M</div>
+      <div class="ov-label">Max ICO Fine (UK GDPR)</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" style="margin-top:2.5rem" />
+
+<!-- ═══ SECTION 1: DPIA ═══ -->
+<section class="section fade-in" id="dpia">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 01</span>
+    <span class="section-number">DPIA Framework</span>
+  </div>
+
+  <h2>How <span>DPIA</span> Affects Smart Care Home Software Deployment</h2>
+  <p>Under UK GDPR (Article 35), a Data Protection Impact Assessment is a legal prerequisite when deploying any new technology that is likely to result in a <strong class="hl-teal">high risk</strong> to individuals' rights and freedoms. Smart care home software — processing sensitive health data, location tracking, behavioural monitoring, and biometric inputs — squarely triggers this requirement.</p>
+
+  <div class="callout">
+    <div class="callout-title">⚖️ Legal Basis</div>
+    <p>UK GDPR Article 35 mandates a DPIA before processing that is "likely to result in a high risk." The ICO's guidance on Special Category Data (health information) makes DPIA completion non-negotiable for any digital care solution operating in a residential setting.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.75rem">
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-teal">🎯</div>
+      <h3>When a DPIA is Triggered</h3>
+      <ul class="checklist">
+        <li>Systematic monitoring of residents in a care setting (e.g., fall detection sensors, GPS wandering alerts)</li>
+        <li>Large-scale processing of special category health data (medications, clinical records, mental health status)</li>
+        <li>Automated decision-making affecting care plans or staffing responses</li>
+        <li>Integration of data from wearables, bed sensors, or ambient monitoring devices</li>
+        <li>Use of AI/ML algorithms to predict resident risk or deterioration</li>
+      </ul>
+    </div>
+
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-blue">📝</div>
+      <h3>Core DPIA Components Required</h3>
+      <ul class="checklist">
+        <li>Description of the processing activity and its purposes</li>
+        <li>Assessment of necessity and proportionality of data collected</li>
+        <li>Identification and classification of risks to data subjects (residents)</li>
+        <li>Risk mitigation measures and technical safeguards proposed</li>
+        <li>Evidence of consultation with the Data Protection Officer (DPO)</li>
+        <li>Consultation with ICO where residual risk remains high</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:1.25rem">
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-teal">🏗️</div>
+      <h3>Pre-Deployment Phase</h3>
+      <p>The DPIA must be conducted <em class="hl-teal">before</em> the software goes live. It must document system architecture, data flows, third-party processors, and storage locations. Vendor contracts must include Article 28 Data Processing Agreements.</p>
+    </div>
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-blue">🔄</div>
+      <h3>Ongoing Review Obligations</h3>
+      <p>DPIAs are not a one-time exercise. Any material change to the software — new AI feature, new data source, change in cloud provider — triggers a review or full reassessment to remain compliant.</p>
+    </div>
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-warn">🧑‍⚕️</div>
+      <h3>Resident Rights Safeguards</h3>
+      <p>The DPIA must document how the care home upholds resident rights: right to access, right to object to automated processing, right to erasure, and how consent or legitimate interest is lawfully established for each data category.</p>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-top:2rem">
+    <div class="callout-title">⚠️ High-Risk Indicator — Smart Care Technology</div>
+    <p>The ICO's high-risk processing checklist includes <strong>health data</strong>, <strong>vulnerable data subjects</strong>, <strong>location tracking</strong>, and <strong>automated decision-making</strong> — smart care home software typically meets three or more of these criteria simultaneously, making DPIA mandatory without exception.</p>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 2: MODS ═══ -->
+<section class="section fade-in" id="mods">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 02</span>
+    <span class="section-number">MODS Compliance</span>
+  </div>
+
+  <h2>Meeting the <span>MODS</span> July 2026 Mandate</h2>
+  <p>The Minimum Operational Data Standard (MODS) is an NHS England policy framework mandating that all commissioned social care and care home providers achieve defined levels of digital data collection, structured recording, and interoperability by <strong class="hl-blue">July 2026</strong>. It represents the foundational data layer for the Government's ambition of a fully joined-up health and care record.</p>
+
+  <!-- MANDATE BANNER -->
+  <div class="mandate-banner fade-in">
+    <div>
+      <div class="mb-label">Compliance Deadline</div>
+      <div class="mb-date">July 2026</div>
+    </div>
+    <div>
+      <div class="mb-title">MODS Mandate — Active Countdown</div>
+      <p class="mb-sub">NHS England requires all eligible care homes to meet the Minimum Operational Data Standard. Non-compliant providers risk suspension from digital care fund programmes and CQC regulatory action.</p>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd-block"><div class="cd-val" id="cd-days">--</div><div class="cd-unit">Days</div></div>
+      <div class="cd-block"><div class="cd-val" id="cd-weeks">--</div><div class="cd-unit">Weeks</div></div>
+      <div class="cd-block"><div class="cd-val" id="cd-months">--</div><div class="cd-unit">Months</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.75rem">
+    <div class="card fade-in">
+      <div class="tag-blue" style="display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:4px;background:rgba(59,130,246,0.12);color:var(--accent-blue);margin-bottom:1rem">Core MODS Data Domains</div>
+      <ul class="checklist">
+        <li><strong>Resident demographics</strong> — structured, standardised personal identifiers aligned with NHS number linkage</li>
+        <li><strong>Medication records</strong> — electronic Medicines Administration Records (eMAR) in structured format</li>
+        <li><strong>Care plans</strong> — digital, person-centred plans using standardised terminology (SNOMED CT preferred)</li>
+        <li><strong>Observations & assessments</strong> — vital signs, falls risk, cognitive assessments in machine-readable form</li>
+        <li><strong>Incident reporting</strong> — structured incident records linkable to CQC notifications</li>
+        <li><strong>Hospital transfer information</strong> — interoperable discharge summaries and handover data</li>
+      </ul>
+    </div>
+
+    <div class="card fade-in">
+      <div class="tag-teal" style="display:inline-block;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:4px;background:rgba(0,212,200,0.12);color:var(--accent-teal);margin-bottom:1rem">Software Changes Required</div>
+      <ul class="checklist">
+        <li>Adoption of <strong>HL7 FHIR R4</strong> APIs to enable NHS data sharing with integrated care systems</li>
+        <li>Implementation of <strong>SNOMED CT</strong> clinical coding within care plan and observation modules</li>
+        <li>NHS number validation and matching capability integrated into resident registration workflows</li>
+        <li>Structured data export format compatible with Local Authority and ICB reporting requirements</li>
+        <li>Audit trail and data provenance logging meeting NHS DSP Toolkit standards</li>
+        <li>Data quality dashboards visible to registered managers to monitor completeness metrics</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.5rem;margin-bottom:1rem">MODS Compliance Phases</h3>
+  <div class="phase-strip fade-in">
+    <div class="phase-cell">
+      <div class="phase-num">01</div>
+      <div class="phase-title">Gap Assessment</div>
+      <div class="phase-sub">Audit current data fields against MODS domains. Identify missing structured records and legacy free-text areas.</div>
+    </div>
+    <div class="phase-cell">
+      <div class="phase-num">02</div>
+      <div class="phase-title">System Configuration</div>
+      <div class="phase-sub">Enable FHIR API endpoints, configure SNOMED CT mapping, connect NHS login/number verification.</div>
+    </div>
+    <div class="phase-cell">
+      <div class="phase-num">03</div>
+      <div class="phase-title">Data Migration</div>
+      <div class="phase-sub">Convert historical care records to structured format. Validate data quality scores against MODS thresholds.</div>
+    </div>
+    <div class="phase-cell">
+      <div class="phase-num">04</div>
+      <div class="phase-title">Certification & Go-Live</div>
+      <div class="phase-sub">Submit evidence pack to NHS England. Achieve DSP Toolkit compliance. Publish compliance statement.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 3: OPERATIONS ═══ -->
+<section class="section fade-in" id="operations">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 03</span>
+    <span class="section-number">Operational Adjustments</span>
+  </div>
+
+  <h2>Operational Adjustments for <span>Care Homes</span></h2>
+  <p>Compliance with DPIA and MODS requires more than a technology upgrade — it demands a fundamental shift in how data governance, staff capability, and reporting workflows are structured across the care home organisation.</p>
+
+  <div class="two-col fade-in">
+    <div>
+      <h3 style="color:var(--accent-teal);margin-bottom:1.25rem">🎓 Staff Training Requirements</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-num">1</div>
+          <div class="tl-body">
+            <span class="tl-tag tag-teal">All Staff</span>
+            <h3>UK GDPR & Data Awareness</h3>
+            <p>Every member of staff handling resident data must complete foundational UK GDPR training covering lawful bases, special category data, subject access requests, and breach reporting obligations. Minimum: annual refresher.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">2</div>
+          <div class="tl-body">
+            <span class="tl-tag tag-blue">Care Staff</span>
+            <h3>Structured Data Entry & eMAR</h3>
+            <p>Frontline care workers require hands-on training in structured data entry within the smart software — particularly medications (eMAR), observations, and incident reporting. Emphasis on why coding matters for MODS compliance.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">3</div>
+          <div class="tl-body">
+            <span class="tl-tag tag-warn">Managers</span>
+            <h3>Data Quality Monitoring & Governance</h3>
+            <p>Registered managers must be trained to use data quality dashboards, review DPIA documentation, manage Subject Access Requests within the 30-day window, and produce MODS compliance evidence for NHS reporting cycles.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">4</div>
+          <div class="tl-body">
+            <span class="tl-tag tag-teal">DPO/Compliance Lead</span>
+            <h3>DPIA Review & ICO Liaison</h3>
+            <p>A designated DPO or compliance lead must be appointed (or contracted externally), trained in conducting and reviewing DPIAs, and empowered to consult the ICO where residual processing risks remain unmitigated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="color:var(--accent-blue);margin-bottom:1.25rem">🏛️ Governance Structures</h3>
+      <div style="display:flex;flex-direction:column;gap:1rem">
+        <div class="card">
+          <h3>Data Protection Officer (DPO)</h3>
+          <p>Care homes processing special category health data at scale <strong class="hl-teal">must</strong> appoint or contract a DPO. The DPO is the internal gatekeeper for DPIA sign-off, vendor assessment, and ICO notifications. This role cannot be held by someone with a conflict of interest (e.g., the CEO).</p>
+        </div>
+        <div class="card">
+          <h3>Records of Processing Activities (ROPA)</h3>
+          <p>An up-to-date ROPA is mandatory under UK GDPR Article 30. Each smart care software module — care planning, eMar, falls detection, visitor management — must be individually documented within the ROPA with lawful basis, retention periods, and third-party processor details.</p>
+        </div>
+        <div class="card">
+          <h3>Information Governance Policy Suite</h3>
+          <p>Policies required: Data Protection Policy, Data Breach Response Plan, Data Retention & Disposal Schedule, Supplier Due Diligence Procedure, and DPIA Screening Checklist. All policies must be reviewed annually and following any significant system change.</p>
+        </div>
+        <div class="card">
+          <h3>DSP Toolkit Compliance</h3>
+          <p>Care homes receiving NHS-funded services must achieve and maintain the NHS Data Security and Protection (DSP) Toolkit submission, demonstrating adherence to the National Data Guardian's 10 data security standards — a prerequisite for MODS certification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.5rem;margin-bottom:1.25rem">📊 Reporting Workflows</h3>
+  <div class="grid-3 fade-in">
+    <div class="card icon-card">
+      <div class="ic-icon ic-teal">📤</div>
+      <h3>NHS MODS Reporting</h3>
+      <p>Monthly structured data submissions to ICB/NHS England covering care events, hospital transfers, medication changes, and quality indicators. Software must generate FHIR-compliant bundles automatically with minimal manual intervention.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-warn">🚨</div>
+      <h3>Data Breach Notification</h3>
+      <p>Internal processes must ensure a breach is reported to the DPO within 24 hours of discovery. If high risk to residents exists, the ICO must be notified within <strong class="hl-warn">72 hours</strong>. Smart software must log access anomalies and trigger automated alerts.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-blue">📋</div>
+      <h3>CQC Quality Reporting</h3>
+      <p>CQC inspections increasingly reference digital records quality and MODS adherence as evidence for Well-Led and Safe ratings. Structured data from the smart care platform feeds directly into provider information returns and inspection evidence packs.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 4: RISKS ═══ -->
+<section class="section fade-in" id="risks">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 04</span>
+    <span class="section-number">Compliance Risks</span>
+  </div>
+
+  <h2>Risks of <span>Delayed</span> or Ignored Compliance</h2>
+  <p>Failure to achieve DPIA or MODS compliance carries compounding legal, financial, reputational, and operational consequences. The care home sector's heightened vulnerability — serving some of society's most at-risk individuals — means regulators apply the highest scrutiny.</p>
+
+  <div class="callout danger fade-in">
+    <div class="callout-title">🔴 Critical Risk Window</div>
+    <p>Any care home deploying a smart software solution <strong>without a completed DPIA</strong> is in immediate breach of UK GDPR. There is no grace period — the breach begins from first data processing. ICO enforcement can include compulsory audits, enforcement notices, and fines without any prior warning requirement.</p>
+  </div>
+
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:1.5rem" class="fade-in">
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>Risk Category</th>
+          <th>Specific Risk</th>
+          <th>Severity</th>
+          <th>Likely Consequence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Legal — UK GDPR</strong></td>
+          <td>No DPIA conducted prior to deploying health-processing technology</td>
+          <td><span class="pill pill-red">Critical</span></td>
+          <td>ICO enforcement notice; fines up to £17.5M or 4% of global turnover; mandatory processing suspension</td>
+        </tr>
+        <tr>
+          <td><strong>Legal — UK GDPR</strong></td>
+          <td>Data breach without 72-hour ICO notification</td>
+          <td><span class="pill pill-red">Critical</span></td>
+          <td>Aggravated fine; compulsory audit; criminal liability for directors if systemic failure demonstrated</td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory — MODS</strong></td>
+          <td>Non-compliance with July 2026 MODS mandate</td>
+          <td><span class="pill pill-red">Critical</span></td>
+          <td>Suspension from NHS Digitising Social Care fund; withdrawal of technology grants; CQC regulatory action</td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory — CQC</strong></td>
+          <td>Poor digital records quality evidenced at inspection</td>
+          <td><span class="pill pill-warn">High</span></td>
+          <td>Requires Improvement or Inadequate rating in Well-Led domain; accelerated re-inspection; market/reputation damage</td>
+        </tr>
+        <tr>
+          <td><strong>Operational</strong></td>
+          <td>Untrained staff entering unstructured data</td>
+          <td><span class="pill pill-warn">High</span></td>
+          <td>MODS data quality failures; care record gaps causing clinical risk; medication errors from incomplete eMAR</td>
+        </tr>
+        <tr>
+          <td><strong>Financial</strong></td>
+          <td>Loss of NHS digital transformation funding</td>
+          <td><span class="pill pill-warn">High</span></td>
+          <td>Non-compliance can disqualify providers from Digitising Social Care grants worth £4,000–£25,000 per care home</td>
+        </tr>
+        <tr>
+          <td><strong>Reputational</strong></td>
+          <td>Resident data exposed due to inadequate security</td>
+          <td><span class="pill pill-red">Critical</span></td>
+          <td>Media reporting; family complaints; ICO investigation; loss of occupancy; potential closure proceedings</td>
+        </tr>
+        <tr>
+          <td><strong>Clinical Safety</strong></td>
+          <td>Incomplete hospital handover data due to non-MODS format</td>
+          <td><span class="pill pill-red">Critical</span></td>
+          <td>Medication reconciliation errors on hospital admission; NHS serious incident investigation; coroner involvement</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2" style="margin-top:1.5rem">
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-red">⚡</div>
+      <h3>ICO Enforcement Trajectory</h3>
+      <p>The ICO's 2024–2027 strategy explicitly targets health and social care as a priority enforcement sector. Reactive complaints from residents or families can trigger a full audit. In 2023–24, the ICO issued <strong class="hl-red">£3.2M</strong> in health sector fines — a number expected to rise as smart care technology proliferates.</p>
+    </div>
+    <div class="card icon-card fade-in">
+      <div class="ic-icon ic-warn">💰</div>
+      <h3>MODS Funding Withdrawal Risk</h3>
+      <p>The NHS Digitising Social Care Programme offers substantial grants to eligible care homes. Non-compliance with MODS by July 2026 not only forfeits future grant eligibility but may trigger <strong class="hl-warn">claw-back clauses</strong> in existing grant agreements — requiring repayment of previously received digital transformation funding.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 5: ROADMAP ═══ -->
+<section class="section fade-in" id="roadmap">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 05</span>
+    <span class="section-number">Compliance Roadmap</span>
+  </div>
+
+  <h2>Recommended <span>Compliance Roadmap</span></h2>
+  <p>Given the July 2026 MODS deadline and the immediate obligation to conduct DPIAs, care homes should follow a structured, phased approach to achieve and maintain compliance.</p>
+
+  <div style="margin-top:2rem">
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-num">01</div>
+        <div class="tl-body">
+          <span class="tl-tag tag-red">Immediate — Within 30 Days</span>
+          <h3>Conduct DPIA Screening</h3>
+          <p>Engage your DPO (or appoint one) to complete a DPIA screening questionnaire for the smart care software. If high risk is confirmed, initiate full DPIA documentation. Simultaneously, audit your existing Records of Processing Activities and identify any live processing without a documented lawful basis.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-num">02</div>
+        <div class="tl-body">
+          <span class="tl-tag tag-warn">Short-Term — 1–3 Months</span>
+          <h3>MODS Gap Analysis & Software Vendor Assessment</h3>
+          <p>Commission a formal MODS gap analysis comparing your current software's data capture capabilities against the required domains. Engage your software vendor to confirm FHIR R4 readiness, SNOMED CT mapping, and NHS number validation. Review Data Processing Agreements for Article 28 compliance.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-num">03</div>
+        <div class="tl-body">
+          <span class="tl-tag tag-blue">Medium-Term — 3–6 Months</span>
+          <h3>System Configuration & Staff Training Rollout</h3>
+          <p>Begin configuring the software to meet MODS data domains. Launch structured training programmes for all staff tiers. Update your Information Governance policy suite. Achieve or renew DSP Toolkit submission. Begin parallel-running structured and legacy data capture to validate quality scores.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-num">04</div>
+        <div class="tl-body">
+          <span class="tl-tag tag-teal">Pre-Deadline — By April 2026</span>
+          <h3>Full MODS Configuration & Internal Audit</h3>
+          <p>Complete all MODS system configurations. Conduct an internal compliance audit measuring data completeness and structured-field adherence against NHS benchmarks. Run tabletop exercises for data breach response procedures. Ensure automated FHIR reporting pipelines are tested and validated.</p>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-num">05</div>
+        <div class="tl-body">
+          <span class="tl-tag tag-green">Deadline — July 2026</span>
+          <h3>MODS Compliance Certification & Ongoing Governance</h3>
+          <p>Submit MODS evidence pack to NHS England. Publish compliance statement on your website and within your CQC Provider Information Return. Establish quarterly DPIA reviews and annual full DPIA refresh cycles. Embed compliance monitoring into registered manager KPIs and board governance reports.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card fade-in" style="margin-top:1.5rem;background:linear-gradient(135deg,rgba(0,212,200,0.05) 0%,rgba(59,130,246,0.05) 100%);border-color:rgba(0,212,200,0.2)">
+    <h3 style="color:var(--accent-teal)">Summary of Key Obligations</h3>
+    <div class="grid-2" style="margin-top:1rem;gap:1rem">
+      <ul class="checklist">
+        <li>DPIA completed and signed off by DPO <strong class="hl-teal">before</strong> go-live</li>
+        <li>Article 28 DPA in place with software vendor</li>
+        <li>ROPA updated to include all smart care modules</li>
+        <li>Staff trained on UK GDPR and data entry standards</li>
+        <li>Breach response plan tested and operational</li>
+      </ul>
+      <ul class="checklist">
+        <li>FHIR R4 APIs and SNOMED CT enabled in software</li>
+        <li>NHS number validation active in resident registration</li>
+        <li>DSP Toolkit submission current and evidenced</li>
+        <li>Monthly MODS data submissions automated</li>
+        <li>MODS evidence pack submitted by <strong class="hl-blue">July 2026</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 6: CARE HOME IMPACT ═══ -->
+<section class="section fade-in" id="carehome-impact">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 06</span>
+    <span class="section-number">Care Home Perspective</span>
+  </div>
+
+  <h2>How Compliance Is <span>Reshaping Care Homes</span></h2>
+  <p>For care homes, DPIA and MODS compliance is not a back-office IT exercise — it fundamentally changes how the organisation manages residents, structures its workforce, spends its budget, and demonstrates quality to regulators and families alike. The impact spans culture, cost, capability, and commercial viability.</p>
+
+  <!-- DUAL IMPACT BANNER -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:2rem 0" class="fade-in">
+    <div style="background:rgba(0,212,200,0.04);padding:2rem">
+      <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-teal);margin-bottom:1rem">✅ Positive Impacts</div>
+      <ul class="checklist">
+        <li>Stronger resident safety through structured, complete clinical records that reduce medication and care errors</li>
+        <li>Faster, safer hospital handovers enabled by FHIR-compliant data exchange — fewer readmissions</li>
+        <li>CQC inspection evidence automatically generated from digital records, reducing audit preparation burden</li>
+        <li>Access to NHS Digitising Social Care grant funding (£4,000–£25,000 per home) contingent on MODS compliance</li>
+        <li>Competitive market advantage — families increasingly choose digitally advanced, transparent care providers</li>
+        <li>Reduced administrative overhead as structured data replaces manual paper-based reporting cycles</li>
+      </ul>
+    </div>
+    <div style="background:rgba(239,68,68,0.04);padding:2rem">
+      <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-red);margin-bottom:1rem">⚠️ Challenges & Burdens</div>
+      <ul class="checklist">
+        <li>Significant upfront cost: software upgrades, staff training, DPO appointment, and governance documentation</li>
+        <li>Change management complexity — frontline care staff often resistant to digital workflows after paper-based practices</li>
+        <li>Risk of operational disruption during transition period if data migration is poorly managed</li>
+        <li>Ongoing compliance workload: annual DPIA reviews, DSP Toolkit submissions, monthly MODS reporting</li>
+        <li>Liability exposure for smaller independent homes without in-house legal or compliance expertise</li>
+        <li>Inequitable readiness — large care groups have dedicated IG teams; small homes face the same obligations with far fewer resources</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- IMPACT BY ROLE -->
+  <h3 style="margin-bottom:1.25rem">Impact Across Care Home Roles</h3>
+  <div class="grid-3 fade-in">
+    <div class="card icon-card">
+      <div class="ic-icon ic-teal">🧑‍💼</div>
+      <h3>Registered Manager</h3>
+      <p>Now accountable for data quality dashboards, DPIA sign-offs, staff IG training completion rates, and DSP Toolkit evidence. Compliance is embedded directly into their CQC Well-Led responsibilities. Failure to maintain records becomes a <strong class="hl-warn">personal regulatory liability</strong>.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Must maintain live ROPA and updated privacy notices</li>
+        <li>Responsible for Subject Access Request management</li>
+        <li>Oversees MODS data completeness metrics monthly</li>
+      </ul>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-blue">👩‍⚕️</div>
+      <h3>Frontline Care Workers</h3>
+      <p>Required to shift from paper or informal digital recording to <strong class="hl-blue">structured, coded data entry</strong>. Every observation, medication administration, and care note now carries compliance weight. Errors in entry quality directly affect MODS scores.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Must complete mandatory IG and system training</li>
+        <li>Responsible for timely, accurate eMAR completion</li>
+        <li>Time-to-document expectations tightened by MODS deadlines</li>
+      </ul>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-warn">💰</div>
+      <h3>Owner / Finance Director</h3>
+      <p>Compliance carries a direct cost: DPO fees (£5,000–£20,000/yr if outsourced), system upgrade costs, training programme costs, and staff time. Non-compliance, however, risks <strong class="hl-red">fines dwarfing these figures</strong> and the loss of NHS funding streams.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Must budget for DPIA, DSP Toolkit and MODS programme</li>
+        <li>Grant eligibility tied directly to compliance status</li>
+        <li>Board-level governance responsibility for IG failures</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FINANCIAL PRESSURE CARD -->
+  <div class="two-col fade-in" style="margin-top:1.5rem">
+    <div class="card" style="border-color:rgba(245,158,11,0.2);background:rgba(245,158,11,0.03)">
+      <div class="tl-tag tag-warn" style="display:inline-block;margin-bottom:0.75rem">Financial Reality</div>
+      <h3>Cost of Compliance vs. Cost of Non-Compliance</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-green);margin-bottom:0.5rem">Compliance Costs</div>
+          <ul class="checklist">
+            <li>DPO (outsourced): £5–20K/yr</li>
+            <li>Software upgrade/config: £2–10K</li>
+            <li>Staff training programme: £1–5K</li>
+            <li>DSP Toolkit preparation: £1–3K</li>
+            <li>Total est.: <strong class="hl-green">£9–38K</strong></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-red);margin-bottom:0.5rem">Non-Compliance Costs</div>
+          <ul class="checklist">
+            <li>ICO fine (minor breach): up to £500K</li>
+            <li>ICO fine (serious breach): up to £17.5M</li>
+            <li>Grant claw-back: up to £25K per home</li>
+            <li>Reputational / occupancy loss: significant</li>
+            <li>Potential cost: <strong class="hl-red">£500K–17.5M+</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(0,212,200,0.2);background:rgba(0,212,200,0.03)">
+      <div class="tl-tag tag-teal" style="display:inline-block;margin-bottom:0.75rem">Cultural Shift</div>
+      <h3>From Paper to Accountable Data Culture</h3>
+      <p>The most profound impact of DPIA and MODS on care homes is <strong class="hl-teal">cultural</strong>. For decades, residential care operated on informal, paper-based records. These regulations mandate a shift to an environment where every data point is intentional, traceable, and purposed.</p>
+      <p style="margin-top:0.75rem">Homes that invest in this cultural shift early see it pay dividends: staff confidence improves, inspection outcomes strengthen, families trust the home more deeply, and the organisation becomes genuinely data-literate — a prerequisite for the next wave of AI-driven care.</p>
+    </div>
+  </div>
+
+  <!-- SMALL VS LARGE HOMES -->
+  <div class="callout warn fade-in" style="margin-top:1.5rem">
+    <div class="callout-title">⚖️ The Inequality of Compliance Burden</div>
+    <p>A large care group with 50+ homes can distribute compliance costs across a central IG team, shared DPO, and economies of scale in training. An independent operator running a single 20-bed home faces identical obligations with a fraction of the resources. NHS England's Digitising Social Care programme recognises this and offers tiered support — but care homes must proactively apply to access it before the July 2026 deadline.</p>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- ═══ SECTION 7: SOFTWARE VENDOR IMPACT ═══ -->
+<section class="section fade-in" id="vendor-impact">
+  <div class="section-label">
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Section 07</span>
+    <span class="section-number">Software Vendor Perspective</span>
+  </div>
+
+  <h2>Impact on <span>Software Providing Companies</span></h2>
+  <p>For companies supplying smart care home software, DPIA and MODS compliance creates both a significant product engineering obligation and a profound commercial opportunity. Vendors sit at the intersection of every regulatory requirement their customers face — and their product decisions directly determine whether those customers can comply at all.</p>
+
+  <!-- VENDOR DUAL ROLE BANNER -->
+  <div style="background:var(--bg-card);border:1px solid rgba(59,130,246,0.25);border-radius:var(--radius);padding:2rem;margin:2rem 0;position:relative;overflow:hidden" class="fade-in">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 0% 50%,rgba(59,130,246,0.07) 0%,transparent 60%);pointer-events:none"></div>
+    <div style="font-family:var(--font-display);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:0.75rem">Dual Accountability</div>
+    <h3 style="font-size:1.2rem;margin-bottom:0.75rem">The Vendor as Both Data Processor and Compliance Enabler</h3>
+    <p>Under UK GDPR, the software company is a <strong class="hl-blue">Data Processor</strong> — legally bound by Article 28 obligations. Simultaneously, they are the primary <strong class="hl-teal">technical enabler</strong> of their customers' MODS compliance. A vendor whose product cannot generate FHIR R4 exports or capture SNOMED-coded data is not just commercially uncompetitive — they are making their customers <em>legally non-compliant</em>.</p>
+  </div>
+
+  <!-- LEGAL OBLIGATIONS ON VENDOR -->
+  <h3 style="margin-bottom:1.25rem">Legal Obligations Placed on the Software Vendor</h3>
+  <div class="grid-2 fade-in">
+    <div class="card icon-card">
+      <div class="ic-icon ic-blue">📄</div>
+      <h3>Article 28 Data Processing Agreement</h3>
+      <p>Every care home customer must sign a Data Processing Agreement (DPA) with the vendor before any personal data is processed. The DPA must specify: scope of processing, data categories, sub-processors, security measures, breach notification timelines, data deletion procedures, and audit rights.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Vendor must maintain and update DPA template as regulations evolve</li>
+        <li>Sub-processors (cloud hosting, AI services, analytics) must be disclosed</li>
+        <li>Care home has the right to audit vendor data practices — vendor must facilitate this</li>
+      </ul>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-red">🚨</div>
+      <h3>Breach Notification Obligations</h3>
+      <p>If a vendor's systems are compromised — a ransomware attack, unauthorised access, data leak — the vendor must notify <strong class="hl-warn">all affected care home customers without undue delay</strong> so they can meet their 72-hour ICO notification window. Failure to notify promptly makes the vendor liable as a co-responsible party.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Incident response plan must include care sector client notification protocol</li>
+        <li>Vendor must maintain a breach log for ICO inspection</li>
+        <li>Contractual breach liability clauses increasingly scrutinised by NHS procurement</li>
+      </ul>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-teal">🔒</div>
+      <h3>Security by Design (UK GDPR Art. 25)</h3>
+      <p>Data protection must be embedded into the software architecture from the earliest design stage — not bolted on after release. This means role-based access control, encryption at rest and in transit, data minimisation in feature design, audit logging, and regular penetration testing of the platform.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>Penetration tests at minimum annually — results shared with NHS/ICB clients on request</li>
+        <li>ISO 27001 or Cyber Essentials Plus certification increasingly expected by NHS procurement</li>
+        <li>Privacy-enhancing technologies (PETs) should be incorporated where feasible</li>
+      </ul>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-warn">🗂️</div>
+      <h3>Records of Processing (ROPA) — Vendor's Own</h3>
+      <p>The vendor must maintain their own Article 30 ROPA as a Data Processor, documenting every category of personal data processed on behalf of care home clients, the purposes, storage locations, third-party sub-processors, and retention schedules — across all customers simultaneously.</p>
+      <ul class="checklist" style="margin-top:0.75rem">
+        <li>ROPA must cover all cloud infrastructure, ML training pipelines, and analytics modules</li>
+        <li>Cross-border data transfers (e.g., US cloud providers) require UK adequacy or SCCs</li>
+        <li>Regular ROPA audit is a DSP Toolkit submission requirement for NHS-supplied software</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PRODUCT ENGINEERING REQUIREMENTS -->
+  <h3 style="margin-top:2.5rem;margin-bottom:1.25rem">Product Engineering Requirements Driven by MODS</h3>
+  <div class="timeline fade-in">
+    <div class="tl-item">
+      <div class="tl-num">A</div>
+      <div class="tl-body">
+        <span class="tl-tag tag-blue">Core Architecture</span>
+        <h3>HL7 FHIR R4 API Layer</h3>
+        <p>The most significant technical obligation. Every care software platform must build and expose FHIR R4-compliant APIs for all MODS data domains. This enables interoperability with NHS Shared Care Records, GP systems (EMIS, SystmOne), and ICB data platforms. For vendors without an existing FHIR layer, this represents a major engineering sprint of 6–18 months.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">B</div>
+      <div class="tl-body">
+        <span class="tl-tag tag-teal">Clinical Coding</span>
+        <h3>SNOMED CT Integration</h3>
+        <p>Clinical observations, diagnoses, care plan goals, and assessments must be mappable to SNOMED CT codes. Vendors must integrate the NHS TRUD SNOMED CT release, build search-as-you-type clinical coding interfaces, and maintain code updates as SNOMED releases evolve quarterly. Free-text clinical fields must be systematically deprecated in favour of structured coded entry.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">C</div>
+      <div class="tl-body">
+        <span class="tl-tag tag-warn">Identity</span>
+        <h3>NHS Number Verification & PDS Integration</h3>
+        <p>Resident registration workflows must validate NHS numbers against the Personal Demographics Service (PDS). This requires NHS Digital API credentials, SMSP/HL7 v3 or FHIR PDS integration, and a fallback trace workflow for residents without a known NHS number. Critical for accurate hospital handover and GP record linkage.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-num">D</div>
+      <div class="tl-body">
+        <span class="tl-tag tag-green">Reporting</span>
+        <h3>Automated MODS Data Submission Pipeline</h3>
+        <p>Care homes need an automated, scheduled data submission mechanism to ICB/NHS England. Vendors must build a reporting engine that packages structured data into MODS-compliant bundles, validates completeness before submission, logs submission receipts, and surfaces data quality scores to registered managers through a compliance dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMERCIAL IMPACTS -->
+  <h3 style="margin-top:2.5rem;margin-bottom:1.25rem">Commercial & Strategic Impacts on Vendors</h3>
+  <div class="grid-3 fade-in">
+    <div class="card icon-card">
+      <div class="ic-icon ic-green">📈</div>
+      <h3>Market Differentiation Opportunity</h3>
+      <p>Vendors who achieve MODS compliance ahead of the deadline gain a decisive <strong class="hl-green">first-mover advantage</strong>. Care homes under procurement pressure will prioritise certified, compliant platforms. NHS endorsement or DSP Toolkit verified status becomes a powerful sales credential, particularly with large care groups and local authority commissioners.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-red">⚡</div>
+      <h3>Risk of Customer Attrition</h3>
+      <p>Vendors who fail to deliver MODS-compliant features by mid-2026 will face a wave of customer departures. Care homes cannot afford non-compliant software post-deadline — they will migrate to competitors, however disruptive. <strong class="hl-red">Platform stickiness does not override regulatory necessity.</strong></p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-blue">🤝</div>
+      <h3>NHS Procurement Pipeline</h3>
+      <p>Compliance unlocks the NHS Assured Supplier List and G-Cloud framework access — gateways to NHS trust, ICB, and local authority contracts. Vendors investing in MODS and DSP Toolkit compliance are positioning for NHS procurement, not just the private care market. The <strong class="hl-blue">total addressable market expands materially</strong> with each certification achieved.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-warn">💸</div>
+      <h3>R&D Investment Burden</h3>
+      <p>FHIR integration, SNOMED CT mapping, PDS connectivity, and MODS reporting pipelines represent a <strong class="hl-warn">substantial R&D investment</strong> — estimated £200K–£1M+ for mid-size platforms depending on existing architecture. Smaller vendors may find this commercially challenging without grant support or strategic partnership.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-teal">🏆</div>
+      <h3>Compliance as a Product Feature</h3>
+      <p>Forward-thinking vendors are repackaging compliance as a value proposition — offering DPO-as-a-service bundles, pre-built DPIA documentation templates, in-platform training modules, and automated DSP Toolkit evidence generation. Compliance becomes a <strong class="hl-teal">retention and upsell mechanism</strong>, not just a cost.</p>
+    </div>
+    <div class="card icon-card">
+      <div class="ic-icon ic-blue">🔗</div>
+      <h3>Integration Ecosystem Pressure</h3>
+      <p>MODS demands interoperability with GP systems, pharmacy platforms, hospital EPRs, and local authority case management. Vendors must build or join integration networks (e.g., INTEROPen, PRSB standards). The <strong class="hl-blue">single-system era is over</strong> — vendors must become platform connectors, not standalone products.</p>
+    </div>
+  </div>
+
+  <!-- VENDOR OBLIGATION SUMMARY TABLE -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:2rem" class="fade-in">
+    <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);font-family:var(--font-display);font-size:0.8rem;font-weight:700;letter-spacing:0.06em;color:var(--text-primary)">Vendor Compliance Obligation Summary</div>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th>Obligation</th>
+          <th>Regulation</th>
+          <th>Action Required by Vendor</th>
+          <th>Status Risk if Ignored</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Article 28 DPA</strong></td>
+          <td>UK GDPR</td>
+          <td>Draft, maintain, and execute DPA with every care home client</td>
+          <td><span class="pill pill-red">Contract Void</span></td>
+        </tr>
+        <tr>
+          <td><strong>Data Breach Notification</strong></td>
+          <td>UK GDPR Art. 33</td>
+          <td>Build incident response pipeline; notify clients within hours of confirmed breach</td>
+          <td><span class="pill pill-red">ICO Fine + Liability</span></td>
+        </tr>
+        <tr>
+          <td><strong>Security by Design</strong></td>
+          <td>UK GDPR Art. 25</td>
+          <td>Penetration testing, encryption, RBAC, audit logging baked into platform architecture</td>
+          <td><span class="pill pill-red">ICO Enforcement</span></td>
+        </tr>
+        <tr>
+          <td><strong>FHIR R4 APIs</strong></td>
+          <td>NHS MODS</td>
+          <td>Expose standards-compliant APIs for all MODS data domains before July 2026</td>
+          <td><span class="pill pill-warn">Customer Loss</span></td>
+        </tr>
+        <tr>
+          <td><strong>SNOMED CT Coding</strong></td>
+          <td>NHS MODS</td>
+          <td>Integrate SNOMED CT into care plan and observation modules; deprecate free-text</td>
+          <td><span class="pill pill-warn">MODS Failure</span></td>
+        </tr>
+        <tr>
+          <td><strong>NHS PDS Integration</strong></td>
+          <td>NHS MODS</td>
+          <td>Build NHS number validation and PDS trace into resident registration workflow</td>
+          <td><span class="pill pill-warn">MODS Failure</span></td>
+        </tr>
+        <tr>
+          <td><strong>DSP Toolkit</strong></td>
+          <td>NHS Data Standards</td>
+          <td>Achieve and maintain annual DSP Toolkit submission as a health technology supplier</td>
+          <td><span class="pill pill-red">NHS Procurement Bar</span></td>
+        </tr>
+        <tr>
+          <td><strong>Sub-processor Disclosure</strong></td>
+          <td>UK GDPR Art. 28</td>
+          <td>List all sub-processors (cloud, AI, analytics) in DPA; obtain client consent for changes</td>
+          <td><span class="pill pill-warn">DPA Breach</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout fade-in" style="margin-top:1.5rem">
+    <div class="callout-title">💡 Strategic Imperative for Vendors</div>
+    <p>The July 2026 MODS deadline is not just a compliance event — it is a <strong class="hl-teal">market consolidation moment</strong>. Vendors who are MODS-ready, DSP Toolkit certified, and DPIA-compliant will absorb customers fleeing non-compliant platforms. Those who delay risk losing the care technology market entirely to better-prepared competitors, including NHS-backed digital care platforms emerging from the Integrated Care System agenda.</p>
+  </div>
+</section>
+
+<hr class="section-divider" />
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>DPIA & MODS Compliance Report</strong> — Smart Care Home Software · UK Regulatory Framework</p>
+  <p style="margin-top:0.4rem">Prepared for internal governance and operational readiness purposes. This document does not constitute legal advice. Engage a qualified DPO and regulatory counsel for formal compliance sign-off.</p>
+  <p style="margin-top:0.4rem">Regulatory references: UK GDPR (2021) · ICO Guidance on DPIA (2023) · NHS England MODS Framework · Digitising Social Care Programme · DSP Toolkit v6</p>
+</footer>
+
+<script>
+  // Countdown to July 1, 2026
+  function updateCountdown() {
+    const deadline = new Date('2026-07-01T00:00:00');
+    const now = new Date();
+    const diff = deadline - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-weeks').textContent = '0';
+      document.getElementById('cd-months').textContent = '0';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const weeks = Math.floor(days / 7);
+    const months = Math.floor(days / 30.44);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-weeks').textContent = weeks;
+    document.getElementById('cd-months').textContent = months;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
